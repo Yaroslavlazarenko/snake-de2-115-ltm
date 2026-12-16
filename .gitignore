@@ -1,0 +1,30 @@
+# Quartus Prime generated directories and reports
+db/
+incremental_db/
+output_files/
+greybox_tmp/
+simulation/
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.pin
+*.pof
+*.sof
+*.sld
+*.qws
+*.bak
+PLLJ_PLLSPE_INFO.txt
+
+# Generated Qsys & Nios II build outputs (prebuilt/ is tracked intentionally)
+nios_snake/
+software/
+!prebuilt/
+!prebuilt/*.sof
+!prebuilt/*.elf
+
+# Editor / OS temp files
+.DS_Store
+*~
+.~lock.*

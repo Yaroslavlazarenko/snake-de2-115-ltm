@@ -1,0 +1,92 @@
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE115F29C7
+set_global_assignment -name TOP_LEVEL_ENTITY SnakeTop
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 18.1.1
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name NOMINAL_CORE_SUPPLY_VOLTAGE 1.2V
+set_global_assignment -name NUM_PARALLEL_PROCESSORS ALL
+
+# Source files
+set_global_assignment -name QIP_FILE nios_snake/synthesis/nios_snake.qip
+set_global_assignment -name VERILOG_FILE hw/three_wire_controller.v
+set_global_assignment -name VERILOG_FILE hw/lcd_spi_cotroller.v
+set_global_assignment -name VERILOG_FILE hw/adc_spi_controller.v
+set_global_assignment -name VHDL_FILE hw/ltm_pll.vhd
+set_global_assignment -name VHDL_FILE hw/clock_tick_gen.vhd
+set_global_assignment -name VHDL_FILE hw/lfsr_rng.vhd
+set_global_assignment -name VHDL_FILE hw/tile_map_bram.vhd
+set_global_assignment -name VHDL_FILE hw/lcd_matrix_ctrl.vhd
+set_global_assignment -name VHDL_FILE hw/SnakeTop.vhd
+set_global_assignment -name SDC_FILE SnakeTop.sdc
+
+# Clock & Reset
+set_location_assignment PIN_Y2 -to in_clock
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to in_clock
+set_location_assignment PIN_M23 -to in_reset_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to in_reset_n
+
+# Touch AD7843 inputs
+set_location_assignment PIN_AB22 -to in_ADC_PENIRQ_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to in_ADC_PENIRQ_n
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to in_ADC_PENIRQ_n
+set_location_assignment PIN_AC15 -to in_ADC_DOUT
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to in_ADC_DOUT
+set_location_assignment PIN_AB21 -to in_ADC_BUSY
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to in_ADC_BUSY
+
+# TRDB-LTM Control & Touch outputs
+set_location_assignment PIN_Y17 -to LTM_ADC_DIN
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LTM_ADC_DIN
+set_location_assignment PIN_AC21 -to LTM_ADC_DCLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LTM_ADC_DCLK
+set_location_assignment PIN_AH23 -to LTM_SCEN
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LTM_SCEN
+set_location_assignment PIN_AG26 -to LTM_SDA
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LTM_SDA
+set_location_assignment PIN_AH26 -to LTM_GREST
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LTM_GREST
+
+# TRDB-LTM Video Sync & RGB
+set_location_assignment PIN_AE15 -to LTM_NCLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LTM_NCLK
+set_location_assignment PIN_AF16 -to LTM_HD
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LTM_HD
+set_location_assignment PIN_AD19 -to LTM_VD
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LTM_VD
+set_location_assignment PIN_AC19 -to LTM_DEN
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LTM_DEN
+
+set_location_assignment PIN_AE25 -to LTM_R[0]
+set_location_assignment PIN_AG22 -to LTM_R[1]
+set_location_assignment PIN_AE24 -to LTM_R[2]
+set_location_assignment PIN_AH22 -to LTM_R[3]
+set_location_assignment PIN_AF26 -to LTM_R[4]
+set_location_assignment PIN_AE20 -to LTM_R[5]
+set_location_assignment PIN_AG23 -to LTM_R[6]
+set_location_assignment PIN_AF20 -to LTM_R[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LTM_R*
+
+set_location_assignment PIN_AC22 -to LTM_G[0]
+set_location_assignment PIN_AE22 -to LTM_G[1]
+set_location_assignment PIN_AF21 -to LTM_G[2]
+set_location_assignment PIN_AF22 -to LTM_G[3]
+set_location_assignment PIN_AD22 -to LTM_G[4]
+set_location_assignment PIN_AG25 -to LTM_G[5]
+set_location_assignment PIN_AD25 -to LTM_G[6]
+set_location_assignment PIN_AH25 -to LTM_G[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LTM_G*
+
+set_location_assignment PIN_AD15 -to LTM_B[0]
+set_location_assignment PIN_AE16 -to LTM_B[1]
+set_location_assignment PIN_AD21 -to LTM_B[2]
+set_location_assignment PIN_Y16  -to LTM_B[3]
+set_location_assignment PIN_AF15 -to LTM_B[4]
+set_location_assignment PIN_AF24 -to LTM_B[5]
+set_location_assignment PIN_AE21 -to LTM_B[6]
+set_location_assignment PIN_AF25 -to LTM_B[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LTM_B*
+
+set_global_assignment -name LAST_QUARTUS_VERSION "18.1.1 Lite Edition"
